@@ -49,7 +49,7 @@ public static class DamageLogs
         {
             Logger.Error("You do not have your dependencies updated, so damage logs will not work, please update the dependencies manually from the DiscordLab GitHub repository.");
         }
-        
+
         PlayerEvents.Hurt += OnHurt;
     }
 
@@ -58,7 +58,7 @@ public static class DamageLogs
     {
         if (Plugin.Instance.Config.DamageLogChannelId == 0 && Plugin.Instance.Config.TeamDamageLogChannelId == 0) return;
         if (!hasDependency) return;
-        
+
         PlayerEvents.Hurt -= OnHurt;
 
         DamageLogEntries = null;
@@ -115,20 +115,20 @@ public static class DamageLogs
     {
         ulong guildId = Plugin.Instance.Config.GuildId;
         ulong channelId = Plugin.Instance.Config.DamageLogChannelId;
-        
+
         List<string> damageLogEntries = DamageLogEntries.ToList();
         List<string> teamDamageLogEntries = TeamDamageLogEntries.ToList();
-        
+
         TeamDamageLogEntries.Clear();
         DamageLogEntries.Clear();
-        
+
         if (Webhook == null && Client.TryGetOrAddChannel(channelId, out SocketTextChannel channel))
             Webhook = await GetOrCreateWebhook(channel);
 
         if (Webhook != null)
         {
             Discord.Webhook.DiscordWebhookClient client = new(Webhook);
-            
+
             foreach (Embed embed in CreateEmbeds(damageLogEntries, Plugin.Instance.Translation.DamageLogEmbed))
             {
                 await client.SendMessageAsync(embeds: [embed]);
@@ -150,7 +150,7 @@ public static class DamageLogs
         if (TeamWebhook != null)
         {
             Discord.Webhook.DiscordWebhookClient client = new(TeamWebhook);
-            
+
             foreach (Embed embed in CreateEmbeds(teamDamageLogEntries, Plugin.Instance.Translation.TeamDamageLogEmbed))
             {
                 await client.SendMessageAsync(embeds: [embed]);

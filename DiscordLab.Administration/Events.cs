@@ -34,7 +34,7 @@ public class Events : CustomEventsHandler
     public static void Unload()
     {
         Shutdown.OnQuit -= OnServerQuit;
-        
+
         if (!IsSubscribed) return;
         ServerEvents.WaitingForPlayers -= OnServerStart;
         IsSubscribed = false;
@@ -44,13 +44,13 @@ public class Events : CustomEventsHandler
     {
         if (Config.ServerShutdownChannelId == 0)
             return;
-        
+
         if (!Client.TryGetOrAddChannel(Config.ServerShutdownChannelId, out SocketTextChannel channel))
         {
             Logger.Error(LoggingUtils.GenerateMissingChannelMessage("server quit logs", Config.ServerShutdownChannelId, Config.GuildId));
             return;
         }
-        
+
         Translation.ServerShutdown.SendToChannel(channel, new());
     }
 
@@ -100,7 +100,7 @@ public class Events : CustomEventsHandler
                     Config.RemoteAdminChannelId, Config.GuildId));
                 return;
             }
-            
+
             translation = Config.UseSecondaryTranslationRemoteAdmin && !ev.ExecutedSuccessfully ? Translation.RemoteAdminCommandFailResponse : Translation.RemoteAdmin;
             translation.SendToChannel(channel, builder);
             return;
@@ -115,7 +115,7 @@ public class Events : CustomEventsHandler
                 Config.GuildId));
             return;
         }
-        
+
         translation = Config.UseSecondaryTranslationCommand && !ev.ExecutedSuccessfully ? Translation.CommandLogFailResponse : Translation.CommandLog;
         translation.SendToChannel(channel, builder);
     }

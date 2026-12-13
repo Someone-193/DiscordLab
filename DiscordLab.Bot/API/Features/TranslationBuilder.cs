@@ -12,6 +12,7 @@ using LightContainmentZoneDecontamination;
 using Mirror.LiteNetLib4Mirror;
 using PlayerRoles;
 using RoundRestarting;
+using SchizoEventManager.Twilordium;
 using UnityEngine;
 
 /// <summary>
@@ -72,7 +73,7 @@ public class TranslationBuilder
         [CreateRegex("isdecont")] = static () => Decontamination.IsDecontaminating.ToString(),
         [CreateRegex("remainingdeconttime")] = GetRemainingDecontaminationTime,
         [CreateRegex("isdecontenabled")] = static () =>
-            (Decontamination.Status == DecontaminationController.DecontaminationStatus.None).ToString(),
+            (Decontamination.Status == DecontaminationStatus.Decontaminating).ToString(),
         [CreateRegex("decontstate")] = static () => Decontamination.Status.ToString(),
 
         // Round Replacers
@@ -108,6 +109,10 @@ public class TranslationBuilder
         [CreateRegex("version")] = static () => GameCore.Version.VersionString,
         [CreateRegex("isbeta")] = static () => GameCore.Version.PublicBeta.ToString(),
         [CreateRegex("isfriendlyfire")] = static () => Server.FriendlyFire.ToString(),
+
+        // Custom Replacers
+        [CreateRegex("twil_curr")] = static () => $"{Math.Round(TwilordiumManager.Amount, 0)}%",
+        [CreateRegex("twil_mult")] = static () => $"{TwilordiumManager.Multiplier}x",
     };
 
     /// <summary>
@@ -356,7 +361,7 @@ public class TranslationBuilder
             0,
             (float)(DecontaminationController.Singleton
                 .DecontaminationPhases[DecontaminationController.Singleton.DecontaminationPhases.Length - 1]
-                .TimeTrigger - DecontaminationController.GetServerTime))
+                .TimeTrigger - DecontaminationController.ElapsedTime))
         .ToString(CultureInfo.InvariantCulture);
 #pragma warning restore SA1118
 

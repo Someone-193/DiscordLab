@@ -153,7 +153,7 @@ public class Events : CustomEventsHandler
 
         if (Player.TryGet(ev.Sender, out Player player))
             builder.AddPlayer("player", player);
-        
+
         Translation.AdminChatLog.SendToChannel(channel, builder);
     }
 }

@@ -59,7 +59,7 @@ public class Ban : AutocompleteCommand
             }
             .AddCustomReplacer("userid", userId)
             .AddCustomReplacer("reason", reason);
-        
+
         TranslationBuilder failBuilder = new TranslationBuilder(Translation.BanFailure)
             .AddCustomReplacer("userid", userId);
 

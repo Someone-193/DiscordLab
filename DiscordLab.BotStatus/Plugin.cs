@@ -88,7 +88,7 @@ public class Plugin : Plugin<Config, Translation>
         // Discord.WebSocket.DiscordSocketClient.BuildCurrentStatus() throws an InvalidOperationException sometimes, so this is a blocker.
         if (ex is InvalidOperationException)
             return;
-        
+
         Logger.Error(ex);
     }
 }

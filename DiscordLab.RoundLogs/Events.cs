@@ -193,7 +193,7 @@ public class Events : CustomEventsHandler
             .AddCustomReplacer("type", () => ev.EscapeScenarioType.ToString())
             .AddCustomReplacer("newrole", () => ev.NewRole.GetFullName())
             .AddCustomReplacer("oldrole", () => ev.OldRole.GetFullName());
-        
+
         Translation.Escape.SendToChannel(channel, builder);
     }
 
@@ -207,7 +207,7 @@ public class Events : CustomEventsHandler
             Logger.Error(LoggingUtils.GenerateMissingChannelMessage("warhead activated logs", Config.WarheadActivatedChannelId, Config.GuildId));
             return;
         }
-        
+
         Translation.WarheadActivated.SendToChannel(channel, new("player", ev.Player));
     }
 
@@ -221,7 +221,7 @@ public class Events : CustomEventsHandler
             Logger.Error(LoggingUtils.GenerateMissingChannelMessage("warhead deactivated logs", Config.WarheadDeactivatedChannelId, Config.GuildId));
             return;
         }
-        
+
         Translation.WarheadDeactivated.SendToChannel(channel, new("player", ev.Player));
     }
 }
